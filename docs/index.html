@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="LEQ (Lower Expectile Q-learning) enables learning long-horizon tasks offline">
+  <meta name="keywords" content="LEQ, Offline RL, Model-based, Expectile regression">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Disentanglement from Nonlinear Task Sparsity </title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero is-light">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title"> Disentanglement from <br> Nonlinear Task Sparsity </h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://kwanyoungpark.github.io">Kwanyoung Park</a>,</span>
+            <span class="author-block">
+              <a href="https://kvfrans.com/">Kevin Frans</a>,</span>
+            <span class="author-block">
+              <a href="https://people.eecs.berkeley.edu/~pabbeel/">Pieter Abbeel</a></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">UC Berkeley</span>
+          </div>
+
+        <script>
+           document.querySelectorAll("video.teaser").forEach(video => {
+              video.playbackRate = 2.0;
+           });
+        </script>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- arXiv Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2612.17731"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/kwanyoungpark/DTS"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 2rem;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 ">TL;DR</h2>
+    <ul class="a">
+      <li> We propose <strong>Disentanglement from nonlinear Task Sparsity (DTS)</strong>, a general sparsity-aware representation learning framework for recovering disentangled representations from nonlinear multi-task datasets. 
+      <li> By formulating task sparsity as a task-conditioned binary masking problem, we can have a <strong>differentiable proxy on the expectation of task sparsity</strong>, which is originally non-differentiable. 
+      <li> DTS <strong>recovers the underlying disentangled factors</strong> from nonlinear tasks and the learned representation enables <strong>strong OOD generalization</strong> through sparse downstream task learning in synthetic dataset generated following CLEVR protocol.
+    </ul>
+  </div>
+</section>
+
+<section class="hero is-light">
+  <div class="container is-max-desktop", style="margin-top:-0.5cm;margin-bottom:-0.5cm">
+    <br>
+    <br>
+    <h2 class="title is-3 ">Challenges</h2>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">  
+      <!-- Left: text -->
+      <div style="flex: 1;">
+        <ul class="a">
+          <li> The main challenge of optimizing task sparsity for nonlinear predictors stems from the <strong>discontinuity of sparsity</strong>. 
+          <li> Ideally, we would like to minimize the number of latent factors each task depends on, but this objective is discontinuous and thus <strong>cannot be optimized with gradient-based method</strong>.
+          <li> While this L0 optimization problem can be relaxed with L1 regularization for linear predictors, this is no longer true for neural networks.
+        </ul>
+      </div>
+    </div>
+    <br>
+    <br>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 2rem;">
+  <div class="container is-max-desktop">
+    <h3 class="title is-3">Disentanglement from Task Sparsity</h3>
+    <table style="border-collapse:separate;border-spacing:0.5cm;">
+    <tr>
+      <td width="0%">
+      </td>
+      <td width="100%">
+       </video></div>
+        <img src='static/images/DTS.png'>
+       </div> 
+      </td>
+      <td width="0%">
+      </td>
+    </tr>
+    </table>
+
+    <ul class="a">
+      <li> We propose Disentanglement from Task Sparsity (DTS), a general sparsity-aware representation learning framework that recovers disentangled representation from <strong>nonlinear</strong> multi-task datasets.
+      <li> DTS optimizes the task sparsity via gradient descent, by formulating the sparsity optimization problem as a task-conditioned binary masking problem.
+    </ul>
+    
+    <table style="border-collapse:separate;border-spacing:0.5cm;">
+    <tr>
+      <td width="20%">
+      </td>
+      <td width="60%">
+       </video></div>
+        <img src='static/images/DTS-formula.png'>
+       </div> 
+      </td>
+      <td width="20%">
+      </td>
+    </tr>
+    </table>
+
+    <ul class="a">
+      <li> Specifically, given a task, DTS predicts a masking probability $\pi_q$ for each latent dimension and samples a binary mask $m_q$ from the corresponding Bernoulli distribution. 
+      <li> These probabilities can be minimized via gradient descent for task sparsity, as the sum of the probabilities is exactly the expected L0 norm of the sampled mask.
+    </ul>
+  </div>
+</section>
+
+
+<section class="hero is-light" id="Experiment">
+  <br>
+  <br>
+  <div class="container is-max-desktop", style="margin-top:-0.5cm">
+   <h3 class="title is-3">Experiments</h3>
+  </div>
+  <br>
+  <div class="container is-max-desktop", style="margin-bottom:-0.5cm">
+    <h2 class="title is-4" style="margin-bottom:0.5cm;">Disentanglement from Nonlinear Multi-task Datasets</h2>
+      <td id="Antmaze_results">
+        <img src="./static/images/DTS-disentanglement.png" width="100%" style="margin-left:0cm;margin-right:0cm">
+      </td>
+      <ul class="a" style="margin-top: 5px">
+        <li> <strong>DTS significantly outperforms</strong> the other disentanglement approaches, showing 20% better matching accuracy with the underlying groundtruth factors.
+        <li> DTS also significantly outperforms PACS, which also aims for disentanglement via task sparsity but limited to linear heads.
+      </ul>
+    <br>
+    <h2 class="title is-4" style="margin-bottom:0.5cm;">DTS shows better OOD generalization</h2>
+      <td id="Antmaze_results">
+        <img src="./static/images/DTS-OOD.png" width="80%" style="display: block; width: 80%; margin: 0 auto">
+      </td>
+      <ul class="a" style="margin-top: 5px">
+        <li> <strong> DTS is the only method that achieves strong OOD generalization</strong>, having only 4% gap between validation and test accuracy, with least number of latent dimensions used.
+        <li> PACS severely underfits due to the limited capacity of its linear task head.
+        <li> Importantly, these failures are not due to overfitting (validation accuracies remain close to the training accuracy); the performance gap arises from the distributional shift.
+      </ul>
+  </div>
+    <br>
+    <br>
+</section>
+
+
+<section class="section" style="padding-top: 2rem;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">BibTeX</h2>
+  </div>
+  <br>
+  <div class="container is-max-desktop">
+    <div class="bibtex box">
+      <pre><code>@article{park2026mac,
+    title={Disentanglement from Nonlinear Task Sparsity},
+    author={Park, Kwanyoung and },
+    journal={arXiv preprint},
+    year={2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            The website template is from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
